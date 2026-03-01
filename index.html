@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Minha neguinha ❤️</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+
+    :root{
+      --primary-black:#0a0a0a;
+      --secondary-black:#1a1a1a;
+      --card-black:#111111;
+
+      --accent-red:#ff0040;
+      --deep-red:#cc0033;
+      --dark-red:#990026;
+      --neon-red:#ff1744;
+
+      --gold:#ffd700;
+      --silver:#c0c0c0;
+      --white:#ffffff;
+
+      /* KITTY COLORS */
+      --kitty-pink-1:#ffb6d9;
+      --kitty-pink-2:#ff69b4;
+      --kitty-pink-3:#ff4da6;
+      --kitty-pink-4:#ffd1e8;
+      --kitty-white:#fff7fb;
+
+      /* MUDE O NOME AQUI */
+      --girlfriend-name:"keslley";
+    }
+
+    *{ margin:0; padding:0; box-sizing:border-box; }
+
+    /* ===== FUNDO KITTY (sem quebrar o site) ===== */
+    body{
+      font-family:'Poppins',sans-serif;
+      background:
+        radial-gradient(circle at 18% 24%, rgba(255,255,255,.18), transparent 40%),
+        radial-gradient(circle at 82% 18%, rgba(255,182,217,.35), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(255,105,180,.22), transparent 52%),
+        linear-gradient(135deg, var(--kitty-pink-1), var(--kitty-pink-3), var(--kitty-pink-2), var(--kitty-pink-4));
+      background-size:400% 400%;
+      animation:helloGradient 12s ease infinite;
+      min-height:100vh;
+      overflow-x:hidden;
+      position:relative;
+      cursor:none;
+    }
+    @keyframes helloGradient{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    /* Watermark Kitty no fundo (liga/desliga nos botões) */
+    body.kitty-watermark::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      background:url("img/hello.png.png") no-repeat 95% 92%;
+      background-size:260px auto;
+      opacity:0.10;
+      filter:drop-shadow(0 20px 40px rgba(0,0,0,.25));
+    }
+    @media (max-width:480px){
+      body.kitty-watermark::after{ background-size:160px auto; opacity:.08; }
+    }
+
+    /* Bolinhas estilo kitty (liga/desliga) */
+    body.kitty-dots::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      background:radial-gradient(circle, rgba(255,255,255,.20) 18%, transparent 19%) 0 0/40px 40px;
+      opacity:.25;
+      mix-blend-mode:soft-light;
+    }
+
+    /* ===== Cursor (desativa no mobile no JS) ===== */
+    .custom-cursor{
+      position:fixed;
+      width:20px;height:20px;
+      background:radial-gradient(circle, var(--accent-red), var(--deep-red));
+      border-radius:50%;
+      pointer-events:none;
+      z-index:9999;
+      transition:transform .1s ease;
+      box-shadow:0 0 20px var(--accent-red);
+      border:2px solid var(--neon-red);
+    }
+    .cursor-trail{
+      position:fixed;
+      width:6px;height:6px;
+      background:rgba(255,0,64,.6);
+      border-radius:50%;
+      pointer-events:none;
+      z-index:9998;
+    }
+
+    /* Partículas */
+    .particles{ position:fixed; inset:0; pointer-events:none; z-index:1; }
+    .particle{
+      position:absolute;
+      width:3px;height:3px;
+      border-radius:50%;
+      animation:float-particle 8s linear infinite;
+    }
+    @keyframes float-particle{
+      0%{transform:translateY(100vh) rotate(0deg); opacity:0}
+      10%{opacity:1}
+      90%{opacity:1}
+      100%{transform:translateY(-10vh) rotate(360deg); opacity:0}
+    }
+
+    /* Ondas */
+    .wave-bg{
+      position:fixed; inset:0;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(255,0,64,.10) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(204,0,51,.10) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(153,0,38,.10) 0%, transparent 50%);
+      animation:wave-move 10s ease-in-out infinite;
+      z-index:2;
+    }
+    @keyframes wave-move{
+      0%,100%{transform:scale(1) rotate(0deg)}
+      50%{transform:scale(1.2) rotate(3deg)}
+    }
+
+    .container{
+      max-width:1400px;
+      margin:0 auto;
+      padding:20px;
+      position:relative;
+      z-index:10;
+    }
+
+    /* ===== HEADER ===== */
+    .header{
+      text-align:center;
+      margin-bottom:30px;
+      position:relative;
+      animation:slideDown 1.2s ease;
+    }
+    .header::before{
+      content:'';
+      position:absolute;
+      top:-18px; left:50%;
+      transform:translateX(-50%);
+      width:200px; height:4px;
+      background:linear-gradient(90deg, var(--accent-red), var(--gold), var(--accent-red));
+      border-radius:2px;
+      box-shadow:0 0 20px rgba(255,0,64,.35);
+    }
+    .header h1{
+      font-size:4rem;
+      font-weight:800;
+      background:linear-gradient(45deg, var(--accent-red), var(--gold), var(--neon-red), var(--silver));
+      background-size:400% 400%;
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      animation:gradient-shift 4s ease infinite;
+      margin-bottom:10px;
+      cursor:pointer;
+      user-select:none;
+    }
+    @keyframes gradient-shift{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+    .header p{
+      font-size:1.2rem;
+      color:rgba(20,20,20,.72);
+      text-shadow:0 6px 18px rgba(255,255,255,.35);
+      font-weight:700;
+      letter-spacing:.6px;
+    }
+    .girlfriend-name::before{ content:var(--girlfriend-name); }
+
+    /* Kitty no header (liga/desliga) */
+    .header-kitty{
+      display:none;
+      width:140px;
+      margin:14px auto 0 auto;
+      filter:drop-shadow(0 18px 35px rgba(0,0,0,.35));
+      opacity:.95;
+    }
+    body.kitty-header .header-kitty{ display:block; }
+
+    /* ===== FAIXA HELLO KITTY ===== */
+    .kitty-banner{
+      position:relative;
+      width:100%;
+      margin:18px 0 38px 0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:14px;
+    }
+    .kitty-banner img{
+      width:95px;
+      filter:drop-shadow(0 12px 25px rgba(0,0,0,.35));
+    }
+    .kitty-left{ transform:scaleX(-1); animation:kittyFloatLeft 2.5s ease-in-out infinite alternate; }
+    .kitty-right{ animation:kittyFloatRight 2.5s ease-in-out infinite alternate; }
+    @keyframes kittyFloatLeft{
+      0%{transform:translateY(0px) scaleX(-1)}
+      100%{transform:translateY(-6px) scaleX(-1)}
+    }
+    @keyframes kittyFloatRight{
+      0%{transform:translateY(0px)}
+      100%{transform:translateY(-6px)}
+    }
+
+    .kitty-ribbon{
+      position:relative;
+      overflow:hidden;
+      background:linear-gradient(135deg, var(--kitty-pink-1), var(--kitty-pink-2));
+      padding:14px 34px;
+      border-radius:40px;
+      font-weight:800;
+      color:#fff;
+      font-size:1.15rem;
+      box-shadow:0 10px 25px rgba(255,105,180,.35);
+      border:2px solid rgba(255,255,255,.4);
+      animation:ribbonFloat 3s ease-in-out infinite alternate;
+      text-shadow:0 8px 20px rgba(0,0,0,.25);
+      user-select:none;
+    }
+    @keyframes ribbonFloat{
+      0%{transform:translateY(0px)}
+      100%{transform:translateY(-6px)}
+    }
+    .kitty-ribbon::after{
+      content:"";
+      position:absolute;
+      top:0; left:-120%;
+      width:120%;
+      height:100%;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent);
+      transform:skewX(-18deg);
+      animation:kittyRibbonShine 3.2s ease-in-out infinite;
+      opacity:.85;
+    }
+    @keyframes kittyRibbonShine{
+      0%{left:-120%}
+      60%{left:120%}
+      100%{left:120%}
+    }
+
+    /* ===== CARD ===== */
+    .love-card{
+      background:linear-gradient(135deg, rgba(17,17,17,.92), rgba(26,26,26,.88), rgba(17,17,17,.92));
+      backdrop-filter:blur(30px);
+      border-radius:25px;
+      padding:46px 36px;
+      margin:30px 0;
+      box-shadow:0 20px 60px rgba(0,0,0,.60), 0 0 40px rgba(255,0,64,.12);
+      border:1px solid rgba(255,0,64,.35);
+      text-align:center;
+      position:relative;
+      animation:card-float 8s ease-in-out infinite;
+    }
+    @keyframes card-float{
+      0%,100%{transform:translateY(0px)}
+      50%{transform:translateY(-8px)}
+    }
+
+    .love-card h2{
+      font-size:3rem;
+      font-weight:800;
+      background:linear-gradient(45deg, var(--kitty-white), var(--silver), var(--gold));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      margin-bottom:18px;
+    }
+    .love-message{
+      font-size:1.25rem;
+      line-height:1.85;
+      color:rgba(255,255,255,.88);
+      margin-bottom:20px;
+      font-weight:300;
+      letter-spacing:.4px;
+    }
+
+    .love-counter{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+      margin:10px 0 25px 0;
+      padding:12px 18px;
+      border-radius:999px;
+      border:1px solid rgba(255,0,64,.35);
+      background:rgba(255,255,255,.06);
+      color:rgba(255,255,255,.92);
+      box-shadow:0 10px 25px rgba(0,0,0,.35);
+      user-select:none;
+    }
+    .love-counter b{ color:var(--gold); font-weight:900; }
+
+    /* ===== BOTÕES ===== */
+    .surprise-btn{
+      background:linear-gradient(45deg, var(--accent-red), var(--deep-red));
+      color:#fff;
+      border:none;
+      padding:18px 30px;
+      font-size:1.12rem;
+      font-weight:800;
+      border-radius:60px;
+      cursor:pointer;
+      position:relative;
+      overflow:hidden;
+      transition:transform .2s ease, box-shadow .2s ease;
+      margin:10px 0;
+      box-shadow:0 15px 35px rgba(255,0,64,.32);
+      border:2px solid rgba(255,23,68,.9);
+    }
+    .surprise-btn.small{
+      padding:12px 18px;
+      font-size:.98rem;
+      border-width:1px;
+      opacity:.95;
+    }
+    .surprise-btn:hover{
+      transform:translateY(-3px) scale(1.03);
+      box-shadow:0 25px 50px rgba(255,0,64,.45), 0 0 30px rgba(255,215,0,.35);
+    }
+
+    /* ===== PLAYER KITTY (NOVO - não troca o seu botão antigo) ===== */
+    .kitty-player{
+      margin:16px auto 8px auto;
+      max-width:560px;
+      background:rgba(255,182,217,.10);
+      border:1px solid rgba(255,105,180,.35);
+      border-radius:18px;
+      padding:14px;
+      box-shadow:0 18px 45px rgba(0,0,0,.35);
+      text-align:left;
+    }
+    .kitty-player-top{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .kitty-cover{
+      width:64px;height:64px;
+      border-radius:16px;
+      object-fit:cover;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.16);
+      filter:drop-shadow(0 10px 25px rgba(0,0,0,.35));
+    }
+    .kitty-now{
+      flex:1;
+      min-width:0;
+    }
+    .kitty-now .label{
+      font-size:.85rem;
+      color:rgba(255,255,255,.75);
+      font-weight:700;
+      margin-bottom:2px;
+    }
+    .kitty-now .track{
+      font-size:1.05rem;
+      color:rgba(255,255,255,.92);
+      font-weight:900;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .kitty-now .meta{
+      margin-top:2px;
+      font-size:.88rem;
+      color:rgba(255,255,255,.70);
+      font-weight:600;
+    }
+    .kitty-controls{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:10px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .kitty-btns{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .kbtn{
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.07);
+      color:#fff;
+      font-weight:900;
+      padding:10px 12px;
+      border-radius:999px;
+      cursor:pointer;
+      transition:transform .15s ease, box-shadow .15s ease;
+      user-select:none;
+    }
+    .kbtn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 14px 30px rgba(255,105,180,.22);
+    }
+    .kbtn.primary{
+      background:linear-gradient(135deg, rgba(255,105,180,.95), rgba(255,182,217,.90));
+      border-color:rgba(255,255,255,.25);
+    }
+    .kbtn.on{
+      outline:2px solid rgba(255,215,0,.45);
+      box-shadow:0 0 0 4px rgba(255,215,0,.10);
+    }
+    .kitty-sliders{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .slider-wrap{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      color:rgba(255,255,255,.75);
+      font-weight:800;
+      font-size:.9rem;
+      user-select:none;
+    }
+    input[type="range"]{ accent-color: var(--kitty-pink-2); }
+
+    .kitty-progress{
+      margin-top:10px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      color:rgba(255,255,255,.75);
+      font-weight:800;
+      font-size:.9rem;
+      user-select:none;
+    }
+    .kitty-progress input{ flex:1; }
+
+    /* ===== GALERIA ===== */
+    .photo-gallery{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:15px;
+      margin:50px 0;
+      perspective:1000px;
+    }
+    .photo-frame{
+      aspect-ratio:1;
+      background:linear-gradient(135deg, var(--card-black), var(--secondary-black), var(--card-black));
+      border-radius:20px;
+      padding:8px;
+      position:relative;
+      overflow:hidden;
+      cursor:pointer;
+      transition:.3s;
+      box-shadow:0 15px 35px rgba(0,0,0,.55);
+      border:1px solid rgba(255,0,64,.25);
+    }
+    .photo-frame:hover{ transform:translateY(-6px) scale(1.03); }
+    .photo-frame img{
+      width:100%; height:100%;
+      object-fit:cover;
+      border-radius:15px;
+      filter:brightness(.98) contrast(1.12);
+    }
+    .photo-frame::after{
+      content:"";
+      position:absolute;
+      top:6px;
+      right:6px;
+      width:35px;
+      height:35px;
+      background:url("img/hello-kitty.png") no-repeat center;
+      background-size:contain;
+      pointer-events:none;
+      filter:drop-shadow(0 0 10px rgba(0,0,0,.55));
+      z-index:2;
+      opacity:.95;
+    }
+
+    /* ===== SPECIAL MESSAGE ===== */
+    .special-message{
+      background:rgba(17,17,17,.55);
+      border-radius:22px;
+      padding:30px 22px;
+      margin:24px 0 12px 0;
+      border:1px solid rgba(255,255,255,.10);
+      opacity:0;
+      transform:translateY(40px) scale(.98);
+      transition:all .55s ease;
+    }
+    .special-message.show{
+      opacity:1;
+      transform:translateY(0) scale(1);
+      box-shadow:0 25px 50px rgba(0,0,0,.55);
+    }
+    .special-message h3{
+      font-size:2rem;
+      font-weight:900;
+      text-align:center;
+      background:linear-gradient(45deg, var(--kitty-pink-2), var(--gold), var(--neon-red));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      margin-bottom:14px;
+    }
+    .special-message p{
+      color:rgba(255,255,255,.88);
+      font-size:1.1rem;
+      line-height:1.85;
+      text-align:center;
+      white-space:pre-line;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer{
+      text-align:center;
+      padding:50px 0;
+      color:rgba(20,20,20,.72);
+      text-shadow:0 6px 18px rgba(255,255,255,.35);
+      font-size:1.1rem;
+      font-weight:800;
+    }
+    .heart-beat{
+      color:var(--accent-red);
+      display:inline-block;
+      animation:mega-heartbeat 1s ease-in-out infinite;
+      font-size:1.6rem;
+      filter:drop-shadow(0 0 10px rgba(255,0,64,.4));
+    }
+    @keyframes mega-heartbeat{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.25)}
+    }
+
+    /* ===== EXPLOSÕES ===== */
+    .heart-explosion{
+      position:fixed;
+      pointer-events:none;
+      z-index:9999;
+      font-size:2rem;
+      animation:heart-explode 2s ease-out forwards;
+    }
+    @keyframes heart-explode{
+      0%{transform:scale(0) rotate(0deg); opacity:1}
+      50%{transform:scale(1.5) rotate(180deg); opacity:1}
+      100%{transform:scale(.6) rotate(360deg); opacity:0}
+    }
+
+    .kitty-explosion{
+      position:fixed;
+      pointer-events:none;
+      z-index:9999;
+      width:46px;
+      animation:kittyBoom 2s ease-out forwards;
+      filter:drop-shadow(0 14px 28px rgba(0,0,0,.45));
+    }
+    @keyframes kittyBoom{
+      0%{transform:scale(0) rotate(0deg); opacity:1}
+      50%{transform:scale(1.2) rotate(180deg); opacity:1}
+      100%{transform:translateY(-120px) scale(.6) rotate(360deg); opacity:0}
+    }
+
+    /* ===== Loading ===== */
+    .loading-overlay{
+      position:fixed; inset:0;
+      background:linear-gradient(135deg, var(--primary-black), var(--secondary-black));
+      z-index:10000;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      animation:fadeOut 2s ease-in-out 2.2s forwards;
+    }
+    .loading-heart{
+      font-size:4rem;
+      animation:loading-pulse 1s ease-in-out infinite;
+      color:var(--accent-red);
+      filter:drop-shadow(0 0 20px rgba(255,0,64,.7));
+    }
+    @keyframes loading-pulse{ 0%,100%{transform:scale(1)} 50%{transform:scale(1.5) rotate(45deg)} }
+    @keyframes fadeOut{ to{opacity:0; visibility:hidden} }
+
+    /* ===== MODAL ===== */
+    .modal-overlay{
+      position:fixed; inset:0;
+      background:rgba(0,0,0,.7);
+      backdrop-filter:blur(8px);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:10050;
+      padding:18px;
+      cursor:default;
+    }
+    .modal-overlay.show{ display:flex; }
+    .modal{
+      width:min(520px, 96vw);
+      background:linear-gradient(135deg, rgba(17,17,17,.96), rgba(26,26,26,.92));
+      border:1px solid rgba(255,0,64,.40);
+      box-shadow:0 30px 80px rgba(0,0,0,.8);
+      border-radius:22px;
+      padding:22px;
+      position:relative;
+      animation:modal-pop .22s ease-out;
+    }
+    @keyframes modal-pop{ from{transform:scale(.92);opacity:.6} to{transform:scale(1);opacity:1} }
+    .modal h4{
+      font-size:1.3rem;
+      margin-bottom:10px;
+      background:linear-gradient(45deg, #ff0040, #ffd700, #ff1744);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    .modal p{
+      color:rgba(255,255,255,.85);
+      line-height:1.6;
+      margin-bottom:14px;
+      white-space:pre-line;
+    }
+    .modal-actions{ display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+    .modal-btn{
+      border:2px solid rgba(255,0,64,.6);
+      background:linear-gradient(45deg, rgba(255,0,64,.95), rgba(153,0,38,.95));
+      color:#fff;
+      font-weight:900;
+      padding:12px 16px;
+      border-radius:999px;
+      cursor:pointer;
+    }
+    .modal-btn.secondary{
+      background:rgba(255,255,255,.06);
+      border-color:rgba(255,255,255,.2);
+    }
+    .modal-close{
+      position:absolute;
+      top:10px; right:12px;
+      font-size:1.4rem;
+      color:rgba(255,255,255,.7);
+      cursor:pointer;
+      user-select:none;
+    }
+    .modal-close:hover{ color:#fff; }
+
+    /* ===== Toast ===== */
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:22px;
+      transform:translateX(-50%);
+      background:linear-gradient(45deg, rgba(255,105,180,.92), rgba(255,0,64,.88));
+      color:#fff;
+      padding:12px 16px;
+      border-radius:999px;
+      font-weight:900;
+      z-index:10060;
+      box-shadow:0 18px 40px rgba(0,0,0,.55);
+      border:1px solid rgba(255,255,255,.15);
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .25s ease, transform .25s ease;
+    }
+    .toast.show{ opacity:1; transform:translateX(-50%) translateY(-6px); }
+
+    /* ===== Kitty andando ===== */
+    .kitty-walker{
+      position:fixed;
+      bottom:16px;
+      left:-150px;
+      width:100px;
+      z-index:9999;
+      pointer-events:none;
+      animation:kittyWalk 20s linear infinite, kittyBounce 1.5s ease-in-out infinite alternate;
+      filter:drop-shadow(0 14px 28px rgba(0,0,0,.35));
+      opacity:.95;
+    }
+    @keyframes kittyWalk{ 0%{left:-150px} 100%{left:110%} }
+    @keyframes kittyBounce{ 0%{transform:translateY(0)} 100%{transform:translateY(-8px)} }
+
+    /* ===== Mobile ===== */
+    @media (max-width:480px){
+      body{ cursor:auto; }
+      .header h1{ font-size:2.55rem; }
+      .header p{ font-size:1.02rem; }
+      .kitty-banner img{ width:65px; }
+      .kitty-ribbon{ font-size:.95rem; padding:10px 16px; }
+      .header-kitty{ width:110px; }
+      .love-card{ padding:28px 18px; }
+      .love-card h2{ font-size:2.05rem; }
+      .love-message{ font-size:1.05rem; }
+      .photo-gallery{ gap:10px; margin:40px 0; }
+      .photo-frame{ padding:6px; border-radius:15px; }
+      .photo-frame img{ border-radius:10px; }
+      .kitty-walker{ width:70px; bottom:10px; }
+    }
+
+    @keyframes slideDown{ from{opacity:0; transform:translateY(-40px)} to{opacity:1; transform:translateY(0)} }
+    @keyframes ripple-effect{ 0%{transform:scale(0); opacity:1} 100%{transform:scale(4); opacity:0} }
+    @keyframes notification-slide{
+      0%{transform:translateX(100%); opacity:0}
+      10%,90%{transform:translateX(0); opacity:1}
+      100%{transform:translateX(100%); opacity:0}
+    }
+    @keyframes sound-wave{ 0%{height:10px} 100%{height:50px} }
+
+    /* =============================
+       🔒 LOCK SCREEN - HELLO KITTY
+    ============================= */
+   .lock-screen{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+
+  /* 🔥 ESSA PARTE RESOLVE MOBILE */
+  height: 100vh;
+  height: 100dvh;   /* mobile moderno */
+  height: 100svh;   /* fallback mobile */
+
+  z-index: 999999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,.20), transparent 45%),
+    radial-gradient(circle at 80% 25%, rgba(255,182,217,.35), transparent 45%),
+    radial-gradient(circle at 55% 85%, rgba(255,105,180,.25), transparent 55%),
+    linear-gradient(135deg, #ffb6d9, #ff69b4, #ff4da6);
+
+  animation: lockBg 10s ease-in-out infinite;
+}
+    @keyframes lockBg{
+      0%{ filter: saturate(1); }
+      50%{ filter: saturate(1.2) brightness(1.05); }
+      100%{ filter: saturate(1); }
+    }
+    .lock-screen.show{ display:flex; }
+
+    .lock-card{
+      width: min(520px, 96vw);
+      background: rgba(17,17,17,.72);
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 22px;
+      padding: 18px 18px 22px;
+      text-align: center;
+      box-shadow: 0 35px 90px rgba(0,0,0,.55);
+      backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+    }
+    .lock-card::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+      transform: translateX(-120%);
+      animation: lockShine 4s infinite;
+    }
+    @keyframes lockShine{
+      0%{ transform: translateX(-120%); }
+      60%{ transform: translateX(120%); }
+      100%{ transform: translateX(120%); }
+    }
+
+    .lock-top{ display:flex; justify-content:center; margin-top: 4px; }
+    .lock-kitty{
+      width: 150px;
+      max-width: 60vw;
+      filter: drop-shadow(0 18px 35px rgba(0,0,0,.45));
+      animation: kittyFloat 2.4s ease-in-out infinite alternate;
+    }
+    @keyframes kittyFloat{
+      0%{ transform: translateY(0px) rotate(-1deg); }
+      100%{ transform: translateY(-8px) rotate(1deg); }
+    }
+
+    .lock-ribbon{
+      margin: 12px auto 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255,182,217,.95), rgba(255,105,180,.95));
+      border: 2px solid rgba(255,255,255,.35);
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 14px 35px rgba(255,105,180,.35);
+    }
+    .ribbon-dot{
+      width: 10px; height: 10px;
+      background: rgba(255,255,255,.95);
+      border-radius: 50%;
+      box-shadow: 0 0 14px rgba(255,255,255,.65);
+      animation: dotPulse 1.2s ease-in-out infinite;
+    }
+    @keyframes dotPulse{
+      0%,100%{ transform: scale(.9); opacity:.8; }
+      50%{ transform: scale(1.25); opacity:1; }
+    }
+
+    .lock-title{
+      margin-top: 6px;
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: rgba(255,255,255,.95);
+    }
+    .lock-subtitle{
+      margin-top: 4px;
+      color: rgba(255,255,255,.82);
+      font-weight: 600;
+    }
+
+    .countdown-wrap{
+      margin: 18px auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .count-box{
+      width: 92px;
+      padding: 12px 10px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: 0 18px 40px rgba(0,0,0,.25);
+    }
+    .num{
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #fff;
+      text-shadow: 0 0 18px rgba(255,255,255,.25);
+      animation: numPulse 1s ease-in-out infinite;
+    }
+    @keyframes numPulse{
+      0%,100%{ transform: scale(1); }
+      50%{ transform: scale(1.06); }
+    }
+    .label{
+      margin-top: 4px;
+      font-size: .85rem;
+      color: rgba(255,255,255,.75);
+      font-weight: 700;
+    }
+    .sep{
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: rgba(255,255,255,.85);
+      transform: translateY(-6px);
+      animation: sepBlink 1s infinite;
+    }
+    @keyframes sepBlink{
+      0%,100%{ opacity:.95; }
+      50%{ opacity:.35; }
+    }
+
+    .lock-hint{
+      margin-top: 10px;
+      font-size: .95rem;
+      color: rgba(255,255,255,.78);
+      font-weight: 700;
+    }
+
+    @media (max-width: 480px){
+      .lock-kitty{ width: 120px; }
+      .count-box{ width: 80px; }
+      .num{ font-size: 2rem; }
+    }
+  </style>
+</head>
+
+<body class="kitty-watermark kitty-header">
+
+  <!-- 🔒 TELA TRANCADA (Hello Kitty + contagem) -->
+  <div id="lockScreen" class="lock-screen" aria-hidden="true">
+    <div class="lock-card">
+      <div class="lock-top">
+        <img src="img/hello.png.png" class="lock-kitty" alt="daryl segurando a faixa">
+      </div>
+
+      <div class="lock-ribbon">
+        <span class="ribbon-dot"></span>
+        <span class="ribbon-text" id="ribbonText">Surpresa liberada às 00:00 🎀</span>
+        <span class="ribbon-dot"></span>
+      </div>
+
+      <div class="lock-title">🔒 Tá quase...</div>
+      <div class="lock-subtitle">Falta só um pouquinho pra você ver 💖</div>
+
+      <div class="countdown-wrap">
+        <div class="count-box">
+          <div class="num" id="cdH">00</div>
+          <div class="label">horas</div>
+        </div>
+        <div class="sep">:</div>
+        <div class="count-box">
+          <div class="num" id="cdM">00</div>
+          <div class="label">min</div>
+        </div>
+        <div class="sep">:</div>
+        <div class="count-box">
+          <div class="num" id="cdS">00</div>
+          <div class="label">seg</div>
+        </div>
+      </div>
+
+      <div class="lock-hint">✨ desculpa demora nega </div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-overlay"><div class="loading-heart">❤️</div></div>
+
+  <!-- Cursor -->
+  <div class="custom-cursor"></div>
+
+  <!-- Partículas -->
+  <div class="particles"></div>
+
+  <!-- Ondas -->
+  <div class="wave-bg"></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <div class="container">
+    <header class="header">
+      <h1 id="titleH1">Para Minha <span class="girlfriend-name"></span></h1>
+      <p>Um site criado só pra você ❤️</p>
+      <img src="img/pngegg.png" class="header-kitty" alt="Hello Kitty">
+    </header>
+
+    <div class="kitty-banner">
+      <img src="img/onze.png" class="kitty-left" alt="Hello Kitty esquerda">
+      <div class="kitty-ribbon">🎀 Feliz vida, Keslley 💖</div>
+      <img src="img/feliz.png" class="kitty-right" alt="Hello Kitty direita">
+    </div>
+
+    <main class="love-card">
+      <button class="surprise-btn" id="musicBtn">🎵 que seu dia seja lindo igual essa música</button>
+      <audio id="bgMusic" loop>
+        <source src="music/musica.mp3.mp3" type="audio/mpeg" />
+      </audio>
+
+      <div class="kitty-player">
+        <div class="kitty-player-top">
+          <img id="playerCover" class="kitty-cover" src="img/hello-kitty.png" alt="Capa">
+          <div class="kitty-now">
+            <div class="label">🎶 Tocando agora (Playlist)</div>
+            <div class="track" id="playerTrack">—</div>
+            <div class="meta" id="playerMeta">Clique em Play 💖</div>
+          </div>
+        </div>
+
+        <div class="kitty-controls">
+          <div class="kitty-btns">
+            <button class="kbtn" id="prevBtn">⏮</button>
+            <button class="kbtn primary" id="playBtn">▶️ Play</button>
+            <button class="kbtn" id="nextBtn">⏭</button>
+            <button class="kbtn" id="shuffleBtn" title="Aleatório">🔀</button>
+            <button class="kbtn" id="loopBtn" title="Loop">🔁</button>
+          </div>
+
+          <div class="kitty-sliders">
+            <div class="slider-wrap" title="Volume">
+              🔊 <input id="volRange" type="range" min="0" max="100" value="80">
+            </div>
+          </div>
+        </div>
+
+        <div class="kitty-progress">
+          <span id="curTime">0:00</span>
+          <input id="seekRange" type="range" min="0" max="100" value="0">
+          <span id="durTime">0:00</span>
+        </div>
+
+        <audio id="bgMusic2" preload="metadata"></audio>
+        <button class="surprise-btn small" id="musicBtn2">🎵 Tocar a playlist da Kitty (2ª música + mais)</button>
+      </div>
+
+      <h2>Minha neguinha 💕</h2>
+
+      <div class="love-message">
+        <p><span class="girlfriend-name"></span>, você é a razão do meu despertar feliz e o último pensamento antes de dormir. Desde que você chegou na minha vida, cada dia se tornou mais colorido, mais doce, mais completo.</p>
+        <br />
+        <p>Você é minha melodia favorita, meu porto seguro, minha inspiração diária. Com você descobri que o amor verdadeiro não é apenas um sentimento, é um lar, é paz, é a certeza de que encontrei minha pessoa para sempre! ❤️</p>
+      </div>
+
+      <div class="love-counter">
+        ⏳ Você está aqui há <b id="counterSec">0</b> segundos comigo 💖
+      </div>
+
+      <button class="surprise-btn" id="surpriseBtn">✨ Uma Surpresa Especial Para Você ✨</button>
+
+      <button class="surprise-btn small" id="kittyWaterBtn">🎀 Ativar/Desativar Kitty no Fundo</button>
+      <button class="surprise-btn small" id="kittyDotsBtn">⚪ Ativar/Desativar Bolinhas Kitty</button>
+      <button class="surprise-btn small" id="kittyHeaderBtn">👑 Ativar/Desativar Kitty no Header</button>
+
+      <button class="surprise-btn small" id="quizBtn">🎯 Joguinhos do Amor (toque aqui)</button>
+
+      <div class="special-message" id="specialMessage">
+        <h3>💖 Do Fundo Do Meu Coração 💖</h3>
+        <p>
+<span class="girlfriend-name"></span>, você é o presente mais lindo que a vida me deu. 💝
+Cada sorriso seu ilumina meus dias, cada abraço seu é o meu lugar favorito no mundo, e cada “eu te amo” que vem de você soa como a música mais doce para a minha alma.
+
+Hoje é o seu dia, mas quem ganha o presente todos os dias sou eu, por ter você ao meu lado.
+Que essa nova fase venha cheia de sonhos realizados, sorrisos sinceros e tudo aquilo que faz seu coração bater mais forte.
+
+Eu te amo mais do que palavras conseguem explicar. Feliz seu dia, minha vida. 🎂✨🤎
+        </p>
+      </div>
+    </main>
+
+    <section class="photo-gallery">
+      <div class="photo-frame" data-title="📸 Foto 1" data-msg="Essa é uma das minhas lembranças favoritas com você. Obrigado por existir, meu amor. ❤️">
+        <img src="img/foto 1.jpeg" alt="Foto 1" onerror="this.style.display='none'; this.parentNode.innerHTML='📸<br><small style=color:#fff;opacity:.8>Foto 1</small>';">
+      </div>
+      <div class="photo-frame" data-title="💕 Foto 2" data-msg="Se eu pudesse, eu congelava esse momento pra sempre. Você é meu lugar seguro. 💕">
+        <img src="img/foto 2.jpeg" alt="Foto 2" onerror="this.style.display='none'; this.parentNode.innerHTML='💕<br><small style=color:#fff;opacity:.8>Foto 2</small>';">
+      </div>
+      <div class="photo-frame" data-title="🌹 Foto 3" data-msg="Você deixa tudo mais bonito. Até os dias difíceis ficam leves com você. 🌹">
+        <img src="img/foto 3.jpeg" alt="Foto 3" onerror="this.style.display='none'; this.parentNode.innerHTML='🌹<br><small style=color:#fff;opacity:.8>Foto 3</small>';">
+      </div>
+      <div class="photo-frame" data-title="✨ Foto 4" data-msg="Eu escolho você. Hoje, amanhã e sempre. ✨">
+        <img src="img/foto 4.jpeg" alt="Foto 4" onerror="this.style.display='none'; this.parentNode.innerHTML='✨<br><small style=color:#fff;opacity:.8>Foto 4</small>';">
+      </div>
+      <div class="photo-frame" data-title="💖 Foto 5" data-msg="Seu sorriso é a minha parte preferida do dia. 💖">
+        <img src="img/foto 7.jpeg" alt="Foto 5" onerror="this.style.display='none'; this.parentNode.innerHTML='💖<br><small style=color:#fff;opacity:.8>Foto 5</small>';">
+      </div>
+      <div class="photo-frame" data-title="🥰 Foto 6" data-msg="Prometo te amar no seu melhor e te acolher no seu pior. Eu tô aqui. 🥰">
+        <img src="img/foto 5.jpeg" alt="Foto 6" onerror="this.style.display='none'; this.parentNode.innerHTML='🥰<br><small style=color:#fff;opacity:.8>Foto 6</small>';">
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Criado com todo <span class="heart-beat">❤️</span> do universo</p>
+      <p>Para a <span class="girlfriend-name"></span> mais especial do mundo! 💫</p>
+      <p>Feliz seu dia, meu amor! 💑</p>
+    </footer>
+  </div>
+
+  <div class="modal-overlay" id="photoModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-close" id="modalClose" title="Fechar">✕</div>
+      <h4 id="modalTitle">💖</h4>
+      <p id="modalText">...</p>
+      <div class="modal-actions">
+        <button class="modal-btn secondary" id="modalCopy">Copiar mensagem</button>
+        <button class="modal-btn" id="modalOk">Fechar</button>
+      </div>
+      <div class="hint" style="color:rgba(255,255,255,.7); border-top:1px solid rgba(255,255,255,.08); padding-top:10px;">Dica: toque em “Copiar mensagem” 😉</div>
+    </div>
+  </div>
+
+  <img src="img/daryl.png" class="kitty-walker" alt="Hello Kitty andando">
+
+  <script>
+    /* ========= Helpers ========= */
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function toast(msg){
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=>toastEl.classList.remove('show'), 2200);
+    }
+
+    function isTouchDevice(){
+      return (('ontouchstart' in window) || navigator.maxTouchPoints > 0);
+    }
+
+    /* ========= Cursor (desativa no mobile) ========= */
+    const cursor = document.querySelector('.custom-cursor');
+    if(isTouchDevice()){
+      document.body.style.cursor = 'auto';
+      cursor.style.display = 'none';
+    }else{
+      document.addEventListener('mousemove', (e)=>{
+        cursor.style.left = (e.clientX - 10) + 'px';
+        cursor.style.top  = (e.clientY - 10) + 'px';
+        if(Math.random() > 0.82){
+          const trail = document.createElement('div');
+          trail.className = 'cursor-trail';
+          trail.style.left = (e.clientX - 3) + 'px';
+          trail.style.top  = (e.clientY - 3) + 'px';
+          document.body.appendChild(trail);
+          setTimeout(()=>trail.remove(), 900);
+        }
+      });
+    }
+
+    /* ========= Partículas ========= */
+    function createParticle(){
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.animationDuration = (Math.random() * 6 + 4) + 's';
+      particle.style.animationDelay = Math.random() * 2 + 's';
+
+      const colors = [
+        'rgba(255, 255, 255, 0.65)',
+        'rgba(255, 105, 180, 0.70)',
+        'rgba(255, 0, 64, 0.75)',
+        'rgba(255, 215, 0, 0.50)'
+      ];
+      const c = colors[Math.floor(Math.random() * colors.length)];
+      particle.style.background = `radial-gradient(circle, ${c}, transparent)`;
+
+      document.querySelector('.particles').appendChild(particle);
+      setTimeout(()=>particle.remove(), 10000);
+    }
+    setInterval(createParticle, 320);
+
+    /* ========= Explosão de corações ========= */
+    function createHeartExplosion(count = 28){
+      const hearts = ['❤️','💖','💕','💗','💓','💝','♥️','💘'];
+      for(let i=0;i<count;i++){
+        setTimeout(()=>{
+          const heart = document.createElement('div');
+          heart.className = 'heart-explosion';
+          heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+          heart.style.left = Math.random() * window.innerWidth + 'px';
+          heart.style.top  = Math.random() * window.innerHeight + 'px';
+          document.body.appendChild(heart);
+          setTimeout(()=>heart.remove(), 2000);
+        }, i * 70);
+      }
+    }
+
+    /* ========= Explosão Kitty ========= */
+    function kittyExplosion(x, y, count = 12){
+      for(let i=0;i<count;i++){
+        setTimeout(()=>{
+          const img = document.createElement("img");
+          img.src = "img/pngegg.png";
+          img.className = "kitty-explosion";
+          img.style.left = (x + Math.random()*200 - 100) + "px";
+          img.style.top  = (y + Math.random()*120 - 60) + "px";
+          document.body.appendChild(img);
+          setTimeout(()=>img.remove(), 2000);
+        }, i * 85);
+      }
+    }
+
+    /* ========= Surpresa ========= */
+    const surpriseBtn = document.getElementById('surpriseBtn');
+    const specialMessage = document.getElementById('specialMessage');
+
+    function showSurprise(){
+      specialMessage.classList.add('show');
+      createHeartExplosion(30);
+      kittyExplosion(window.innerWidth*0.5, window.innerHeight*0.35, 10);
+
+      if(navigator.vibrate) navigator.vibrate([150,80,150,80,250]);
+      toast("🎀 Eu te amo, minha vida 💖");
+    }
+    surpriseBtn.addEventListener('click', showSurprise);
+
+    /* =========================================================
+       ✅ SUA MÚSICA 1 (não mexi)
+    ========================================================= */
+    const musicBtn = document.getElementById("musicBtn");
+    const bgMusic  = document.getElementById("bgMusic");
+
+    musicBtn.addEventListener("click", async ()=>{
+      try{
+        if(!playerAudio.paused){
+          await fadeOut(playerAudio, 250);
+          playerAudio.pause();
+          setPlayUI(false);
+        }
+
+        if(bgMusic.paused){
+          await bgMusic.play();
+          musicBtn.textContent = "⏸️ Pausar música";
+          toast("🎵 Tocando nossa música...");
+        }else{
+          bgMusic.pause();
+          musicBtn.textContent = "🎵 que seu dia seja lindo igual essa música";
+          toast("⏸️ Música pausada");
+        }
+      }catch(e){
+        alert("Toque na tela primeiro 😅");
+      }
+    });
+
+    /* =========================================================
+       🎀 PLAYER KITTY (playlist)
+    ========================================================= */
+    const playerAudio = document.getElementById("bgMusic2");
+    const musicBtn2   = document.getElementById("musicBtn2");
+
+    const playerCover = document.getElementById("playerCover");
+    const playerTrack = document.getElementById("playerTrack");
+    const playerMeta  = document.getElementById("playerMeta");
+
+    const playBtn   = document.getElementById("playBtn");
+    const prevBtn   = document.getElementById("prevBtn");
+    const nextBtn   = document.getElementById("nextBtn");
+    const shuffleBtn= document.getElementById("shuffleBtn");
+    const loopBtn   = document.getElementById("loopBtn");
+
+    const volRange  = document.getElementById("volRange");
+    const seekRange = document.getElementById("seekRange");
+    const curTimeEl = document.getElementById("curTime");
+    const durTimeEl = document.getElementById("durTime");
+
+    const playlist = [
+      { name: "eu te vivo nega", file: "music/musicatevivo.mp3.mp3", cover: "music/capa1.jpg", artist: "💖" },
+      { name: "essa você sabe completa", file: "music/kisame.mp3", cover: "music/capa2.jpg", artist: "🎀" },
+      { name: "não pode faltar essa", file: "music/true.mp3", cover: "music/capa3.jpg", artist: "🌸" }
+    ];
+
+    let idx = 0;
+    let isShuffle = false;
+    let isLoop = false;
+
+    playerAudio.volume = 0.80;
+    volRange.value = 80;
+
+    function fmtTime(s){
+      if(!isFinite(s)) return "0:00";
+      const m = Math.floor(s/60);
+      const r = Math.floor(s%60).toString().padStart(2,'0');
+      return `${m}:${r}`;
+    }
+
+    function setPlayUI(isPlaying){
+      playBtn.textContent = isPlaying ? "⏸️ Pause" : "▶️ Play";
+      musicBtn2.textContent = isPlaying ? "⏸️ Pausar playlist da Kitty" : "🎵 Tocar a playlist da Kitty (2ª música + mais)";
+      playerMeta.textContent = isPlaying ? "Tocando… 💞" : "Pausado 💗";
+    }
+
+    function setTrack(i){
+      idx = (i + playlist.length) % playlist.length;
+      const t = playlist[idx];
+
+      playerAudio.src = t.file;
+      playerTrack.textContent = t.name;
+
+      if(t.cover){
+        playerCover.src = t.cover;
+        playerCover.onerror = ()=>{ playerCover.src = "img/hello-kitty.png"; };
+      }else{
+        playerCover.src = "img/hello-kitty.png";
+      }
+
+      playerMeta.textContent = "Pronta pra tocar 💖";
+      seekRange.value = 0;
+      curTimeEl.textContent = "0:00";
+      durTimeEl.textContent = "0:00";
+    }
+
+    async function fadeTo(audio, targetVol, ms=300){
+      const steps = 15;
+      const start = audio.volume;
+      const diff = targetVol - start;
+      for(let i=1;i<=steps;i++){
+        audio.volume = Math.min(1, Math.max(0, start + diff*(i/steps)));
+        await new Promise(r=>setTimeout(r, ms/steps));
+      }
+    }
+
+    async function fadeOut(audio, ms=250){
+      await fadeTo(audio, 0.0, ms);
+      audio.volume = (volRange.value/100);
+    }
+
+    async function playCurrent(){
+      if(!bgMusic.paused){
+        bgMusic.pause();
+        musicBtn.textContent = "🎵 que seu dia seja lindo igual essa música";
+      }
+
+      if(!playerAudio.src) setTrack(idx);
+
+      try{
+        playerAudio.volume = 0.0;
+        await playerAudio.play();
+        await fadeTo(playerAudio, (volRange.value/100), 320);
+        setPlayUI(true);
+        toast("🎶 Playlist da Kitty ON!");
+      }catch(e){
+        alert("Toque na tela primeiro 😅");
+      }
+    }
+
+    function pauseCurrent(){
+      playerAudio.pause();
+      setPlayUI(false);
+      toast("⏸️ Playlist pausada");
+    }
+
+    async function nextTrack(){
+      const nextIndex = isShuffle ? Math.floor(Math.random()*playlist.length) : (idx+1);
+      if(!playerAudio.paused){
+        await fadeOut(playerAudio, 220);
+      }
+      setTrack(nextIndex);
+      await playCurrent();
+    }
+
+    async function prevTrack(){
+      const prevIndex = isShuffle ? Math.floor(Math.random()*playlist.length) : (idx-1);
+      if(!playerAudio.paused){
+        await fadeOut(playerAudio, 220);
+      }
+      setTrack(prevIndex);
+      await playCurrent();
+    }
+
+    if(playlist.length > 0) setTrack(0);
+
+    playBtn.addEventListener("click", ()=> playerAudio.paused ? playCurrent() : pauseCurrent());
+    musicBtn2.addEventListener("click", ()=> playerAudio.paused ? playCurrent() : pauseCurrent());
+    nextBtn.addEventListener("click", nextTrack);
+    prevBtn.addEventListener("click", prevTrack);
+
+    shuffleBtn.addEventListener("click", ()=>{
+      isShuffle = !isShuffle;
+      shuffleBtn.classList.toggle("on", isShuffle);
+      toast(isShuffle ? "🔀 Shuffle: ON" : "🔀 Shuffle: OFF");
+    });
+
+    loopBtn.addEventListener("click", ()=>{
+      isLoop = !isLoop;
+      loopBtn.classList.toggle("on", isLoop);
+      toast(isLoop ? "🔁 Loop: ON" : "🔁 Loop: OFF");
+    });
+
+    volRange.addEventListener("input", ()=>{
+      const v = volRange.value/100;
+      playerAudio.volume = v;
+    });
+
+    playerAudio.addEventListener("loadedmetadata", ()=>{
+      durTimeEl.textContent = fmtTime(playerAudio.duration);
+    });
+
+    playerAudio.addEventListener("timeupdate", ()=>{
+      curTimeEl.textContent = fmtTime(playerAudio.currentTime);
+      if(isFinite(playerAudio.duration) && playerAudio.duration > 0){
+        const pct = (playerAudio.currentTime/playerAudio.duration)*100;
+        seekRange.value = String(pct);
+      }
+    });
+
+    seekRange.addEventListener("input", ()=>{
+      if(isFinite(playerAudio.duration) && playerAudio.duration > 0){
+        const pct = Number(seekRange.value)/100;
+        playerAudio.currentTime = playerAudio.duration * pct;
+      }
+    });
+
+    playerAudio.addEventListener("ended", async ()=>{
+      if(isLoop){
+        playerAudio.currentTime = 0;
+        await playCurrent();
+      }else{
+        await nextTrack();
+      }
+    });
+
+    /* ========= Contador ========= */
+    const counterSec = document.getElementById('counterSec');
+    const start = Date.now();
+    setInterval(()=>{
+      const sec = Math.floor((Date.now() - start)/1000);
+      counterSec.textContent = String(sec);
+      if(sec === 10) toast("👀 10s juntinhos aqui... hehe");
+      if(sec === 30) toast("💘 30s e eu te amando mais");
+    }, 1000);
+
+    /* ========= Modal fotos ========= */
+    const modal = document.getElementById('photoModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalText  = document.getElementById('modalText');
+    const modalClose = document.getElementById('modalClose');
+    const modalOk    = document.getElementById('modalOk');
+    const modalCopy  = document.getElementById('modalCopy');
+
+    let lastMessage = "";
+
+    function openModal(title, msg){
+      modalTitle.textContent = title || "💖";
+      modalText.textContent  = msg   || "❤️";
+      lastMessage = msg || "";
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden','false');
+      createHeartExplosion(8);
+      kittyExplosion(window.innerWidth*0.5, window.innerHeight*0.35, 7);
+    }
+    function closeModal(){
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden','true');
+    }
+
+    document.querySelectorAll('.photo-frame').forEach(frame=>{
+      frame.addEventListener('click', ()=>{
+        openModal(frame.getAttribute('data-title'), frame.getAttribute('data-msg'));
+      });
+    });
+
+    modalClose.addEventListener('click', closeModal);
+    modalOk.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && modal.classList.contains('show')) closeModal(); });
+
+    modalCopy.addEventListener('click', async ()=>{
+      try{
+        await navigator.clipboard.writeText(lastMessage);
+        toast("✅ Mensagem copiada!");
+      }catch{
+        const ta = document.createElement('textarea');
+        ta.value = lastMessage;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        toast("✅ Mensagem copiada!");
+      }
+    });
+
+    /* ========= Joguinhos ========= */
+    const quizBtn = document.getElementById('quizBtn');
+    const quizzes = [
+      { q:"Qual é a minha parte preferida do seu dia?", a:"Você 😌💖" },
+      { q:"Se eu pudesse te dar um presente agora, o que seria?", a:"Um abraço bem apertado 🤎" },
+      { q:"O que eu escolho todos os dias?", a:"Você. Sempre. ✨" },
+      { q:"Qual é o lugar que eu mais gosto no mundo?", a:"Onde você está 🥰" }
+    ];
+    quizBtn.addEventListener('click', ()=>{
+      const pick = quizzes[Math.floor(Math.random()*quizzes.length)];
+      openModal("🎯 Perguntinha do Amor", `${pick.q}\n\nResposta: ${pick.a}`);
+    });
+
+    /* ========= Ripple ========= */
+    document.addEventListener('click', (e)=>{
+      const ripple = document.createElement('div');
+      ripple.style.cssText = `
+        position:fixed;
+        left:${e.clientX - 25}px;
+        top:${e.clientY - 25}px;
+        width:50px; height:50px;
+        border:2px solid rgba(255,255,255,.75);
+        border-radius:50%;
+        pointer-events:none;
+        z-index:9999;
+        animation:ripple-effect .8s ease-out forwards;
+        box-shadow:0 0 20px rgba(255,105,180,.45);
+      `;
+      document.body.appendChild(ripple);
+      setTimeout(()=>ripple.remove(), 800);
+    });
+
+    /* ========= Visualizador de som ========= */
+    function createSoundWave(){
+      const wave = document.createElement('div');
+      wave.style.cssText = `
+        position:fixed;
+        bottom:20px; left:20px;
+        width:4px;
+        height:${Math.random()*50 + 10}px;
+        background:linear-gradient(to top, rgba(255,255,255,.7), rgba(255,105,180,.9));
+        border-radius:2px;
+        animation:sound-wave .5s ease-in-out infinite alternate;
+        margin-right:2px;
+        box-shadow:0 0 10px rgba(255,105,180,.4);
+      `;
+      const container = document.querySelector('.sound-visualizer') || (function(){
+        const c = document.createElement('div');
+        c.className='sound-visualizer';
+        c.style.cssText=`
+          position:fixed;
+          bottom:20px; left:20px;
+          display:flex;
+          align-items:end;
+          z-index:1000;
+          gap:2px;
+        `;
+        document.body.appendChild(c);
+        return c;
+      })();
+      container.appendChild(wave);
+      setTimeout(()=>wave.remove(), 1000);
+    }
+    setInterval(createSoundWave, 170);
+
+    /* ========= Notificações ========= */
+    const romanticMessages = [
+      "🎀 Hello Kitty mode ON!",
+      "💖 Você é meu mundo inteiro!",
+      "🌸 Você é a minha felicidade!",
+      "✨ Meu coração bate só por você!",
+      "🥰 Te amo mais a cada segundo!",
+      "💕 Você é minha paz!",
+      "🌟 Minha estrela mais brilhante!"
+    ];
+    function showNotification(){
+      const notification = document.createElement('div');
+      const message = romanticMessages[Math.floor(Math.random()*romanticMessages.length)];
+      notification.innerHTML = message;
+      notification.style.cssText = `
+        position:fixed;
+        top:20px; right:20px;
+        background:linear-gradient(45deg, rgba(255,105,180,.92), rgba(255,0,64,.88));
+        color:white;
+        padding:14px 20px;
+        border-radius:25px;
+        font-weight:900;
+        z-index:9999;
+        box-shadow:0 10px 30px rgba(0,0,0,.30);
+        animation:notification-slide 4s ease-in-out forwards;
+        backdrop-filter:blur(10px);
+        border:1px solid rgba(255,255,255,.25);
+      `;
+      document.body.appendChild(notification);
+      setTimeout(()=>notification.remove(), 4000);
+    }
+    setInterval(showNotification, 19000);
+
+    /* ========= Painel Kitty ON/OFF ========= */
+    const bodyEl = document.body;
+
+    document.getElementById("kittyWaterBtn").addEventListener("click", ()=>{
+      bodyEl.classList.toggle("kitty-watermark");
+      toast(bodyEl.classList.contains("kitty-watermark") ? "🎀 Kitty no fundo: ON" : "🎀 Kitty no fundo: OFF");
+    });
+
+    document.getElementById("kittyDotsBtn").addEventListener("click", ()=>{
+      bodyEl.classList.toggle("kitty-dots");
+      toast(bodyEl.classList.contains("kitty-dots") ? "⚪ Bolinhas: ON" : "⚪ Bolinhas: OFF");
+    });
+
+    document.getElementById("kittyHeaderBtn").addEventListener("click", ()=>{
+      bodyEl.classList.toggle("kitty-header");
+      toast(bodyEl.classList.contains("kitty-header") ? "👑 Kitty no header: ON" : "👑 Kitty no header: OFF");
+    });
+
+    document.getElementById("titleH1").addEventListener("click", (e)=>{
+      kittyExplosion(e.clientX, e.clientY, 16);
+      toast("🎀 KITTYYY! 💖");
+    });
+
+    console.log("🎀 Site Hello Kitty carregado com sucesso!");
+
+
+/* =============================
+   🔒 BLOQUEIO ATÉ 01/03 00:00
+   (depois que libera, nunca mais bloqueia)
+============================= */
+(function(){
+  const lock = document.getElementById("lockScreen");
+  const hEl = document.getElementById("cdH");
+  const mEl = document.getElementById("cdM");
+  const sEl = document.getElementById("cdS");
+
+  if(!lock || !hEl || !mEl || !sEl) return;
+
+  // ✅ DATA DO ANIVERSÁRIO (Brasil): 01/03 às 00:00
+  // (mês em JS: 0=Jan, 1=Fev, 2=Mar)
+  const target = new Date(2026, 2, 1, 0, 0, 0, 0);
+
+  function pad(n){ return String(n).padStart(2, "0"); }
+
+  function updateLock(){
+    const now = new Date();
+
+    // Se já passou da data, libera e some
+    if(now >= target){
+      lock.classList.remove("show");
+      lock.style.display = "none";
+      lock.setAttribute("aria-hidden", "true");
+      return;
+    }
+
+    // Senão, mostra o bloqueio
+    lock.classList.add("show");
+    lock.style.display = "flex";
+    lock.setAttribute("aria-hidden", "false");
+
+    const diff = target - now;
+    const totalSec = Math.max(0, Math.floor(diff/1000));
+
+    const hh = Math.floor(totalSec / 3600);
+    const mm = Math.floor((totalSec % 3600) / 60);
+    const ss = totalSec % 60;
+
+    hEl.textContent = pad(hh);
+    mEl.textContent = pad(mm);
+    sEl.textContent = pad(ss);
+  }
+
+  updateLock();
+  setInterval(updateLock, 1000);
+})();
+</script>
+</body>
+</html>
